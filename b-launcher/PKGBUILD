@@ -1,0 +1,75 @@
+# Maintainer: tc191 <tc1911@users.noreply.github.com>
+
+pkgname=b-launcher
+pkgver=0.7.0
+pkgrel=1
+pkgdesc='A lightweight native Minecraft launcher written in C++'
+arch=('x86_64')
+url='https://b.cubk.cn'
+license=('MIT')
+depends=(
+  'curl'
+  'fontconfig'
+  'freetype2'
+  'gcc-libs'
+  'glibc'
+  'minizip-ng'
+  'nlohmann-json'
+  'reproc'
+  'sdl3'
+  'simdjson'
+  'zlib'
+)
+makedepends=(
+  'cmake'
+  'git'
+  'ninja'
+  'python-fonttools'
+)
+source=(
+  "$pkgname-$pkgver.tar.gz::https://github.com/cubk1/b-launcher/archive/refs/tags/$pkgver.tar.gz"
+  "libzt::git+https://github.com/zerotier/libzt.git#commit=a707ea6ae0910efdc1125d04758c411e2e9ea4f9"
+  "ZeroTierOne::git+https://github.com/zerotier/ZeroTierOne.git#commit=c53c6bd9c320ea839c525972d8afba448a58606e"
+  "lwip::git+https://github.com/joseph-henry/lwip.git#commit=32708c0a8b140efb545cc35101ee5fdeca6d6489"
+  "lwip-contrib::git+https://github.com/joseph-henry/lwip-contrib.git#commit=4fd612c9c72dfcd1db6618bd59c1a17d9f5b55f8"
+)
+sha256sums=(
+  '1d3330b82374cf8a38d78832279fd7318ee3293c095f2922c5f390deecb62c1a'
+  'SKIP'
+  'SKIP'
+  'SKIP'
+  'SKIP'
+)
+
+prepare() {
+  # 联机用的 libzt 是 CMake 在 configure 时 git clone 的；这里换成 source= 里
+  # 已经下载好的源码，离线也能构建。复制一份再拼子模块，避免弄脏 git 检出
+  rm -rf "$srcdir/libzt-src"
+  cp -a "$srcdir/libzt" "$srcdir/libzt-src"
+  local sub
+  for sub in ZeroTierOne lwip lwip-contrib; do
+    rm -rf "$srcdir/libzt-src/ext/$sub"
+    ln -s "$srcdir/$sub" "$srcdir/libzt-src/ext/$sub"
+  done
+}
+
+build() {
+  cmake -S "$pkgname-$pkgver" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBLB_SYSTEM_LIBS=ON \
+    -DBLB_UPDATE_CHECK=OFF \
+    -DBLB_GIT_COMMIT=06d96e7 \
+    -DCMAKE_C_FLAGS="-ffile-prefix-map=$srcdir=." \
+    -DCMAKE_CXX_FLAGS="-ffile-prefix-map=$srcdir=." \
+    -DFETCHCONTENT_SOURCE_DIR_LIBZT="$srcdir/libzt-src" \
+    -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+    -Wno-dev
+
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
