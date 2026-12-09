@@ -1,3 +1,12 @@
+# 2026-12-10 — 停用二进制源，改由 paru 的 PKGBUILD 仓库接入
+
+`gh-pages` 二进制源（pacman 的 `[tc191]` 节）下线：配方本来就都在，二进制那套只有维护成本。
+客户端改用 paru 的 PKGBUILD 仓库功能，`paru -S` / `paru -Syu` 直接从 git 仓库构建，不需要 AUR 账号。
+
+- 删掉 `scripts/publish_pages.sh`、`release_github.sh`、`make_corresponding_source.sh`，`dist/` 不再生成
+- 远端 `gh-pages` 分支已删（本地缓存 `~/.cache/tc191-pkgs/gh-pages` 留着当备份，要回来直接推上去）
+- `psd2live-bin` 配方下架，不再维护，改用 AUR 上的同名包
+
 # 2026-10-05 — psd2live 升到 2.0.4、open-vt 跟进上游、Auto_Vtb 退役
 
 本次是一个大版本：psd2live 从 0.7.1 跳到 2.0.4（上游自带 MCP，于是下架了下游包 `auto-vtb-bin`），
