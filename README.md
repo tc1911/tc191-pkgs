@@ -42,6 +42,7 @@ paru -S open-vt-bin    # 例如
 | `frpc-gui` | [frpc-gui](https://github.com/tc1911/frpc-gui) frpc 的 GPUI 图形前端：主页启停隧道，设置页填服务器与端口映射，守护进程常驻，关掉界面不影响已建立的隧道 |
 | `b-launcher` | [B Launcher](https://github.com/cubk1/b-launcher) 轻量 Minecraft 启动器，纯 C++ 原生 UI（ImGui + SDL3）。ZeroTier 联机所需的 libzt 固定 commit 打进 source，离线可构建 |
 | `open-frp-cross-platform-launcher` | [OpenFrp CPL](https://github.com/ZGIT-Network/OpenFrp-CrossPlatformLauncher) 跨平台 frpc 启动器（Rust + Tauri 2）。重打包上游 `.deb`，**许可证是 Apache-2.0 + Commons Clause，仅限非商业** |
+| `flclash-bin` | [FlClash](https://github.com/concord-net/FlClash) 代理客户端，重打包上游 `.deb`。覆盖 AUR 同名包，当前是预览版 0.9.6-pre.3+1：稳定版 0.9.5 的 Flutter 3.50.0 在 Wayland 下窗口不映射（上游 #3124），修复从 0.9.5-pre.1 起。上游发正式版后改 pkgver/sha256 即可 |
 
 下架的包：
 
