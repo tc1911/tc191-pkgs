@@ -1,18 +1,9 @@
 # Maintainer: tc191
 #
-# 上游预览版配方（参照 AUR 的 flclash-bin 改写，只做重打包，不重编）。
-#
-# 为什么用预览版：0.9.5 稳定版的 Linux 二进制还是 Flutter 3.50.0，在 Wayland 下
-# 主窗口永远不映射（窗口/进程都在，就是没窗口），上游 issue #3124。修复从
-# 0.9.5-pre.1 开始（Flutter 3.50.1）。等 0.9.6 稳定版出来可以回 AUR 的稳定版，
-# 或者把这里 pkgver/sha256 换成稳定版。
-#
-# 版本号注意：上游 tag 是 v0.9.6-pre.3+1，下载文件名把 + 换成了 .（...pre.3.1...）。
-# Arch 的 pkgver 不允许连字符，写成 0.9.6pre.3.1；vercmp 认为 0.9.6pre.3.1 < 0.9.6，
-# 以后升稳定版不会被旧版本卡住。
+# 上游配方（参照 AUR 的 flclash-bin 改写，只做重打包，不重编）。
+pkgver=0.9.6
 pkgname=flclash-bin
 _pkgname=FlClash
-pkgver=0.9.6pre.3.1
 pkgrel=1
 pkgdesc="A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free."
 arch=(
@@ -34,14 +25,12 @@ depends=(
 options=(
     '!strip'
 )
-_upver='0.9.6-pre.3.1'
-_uptag='v0.9.6-pre.3+1'
 source=("${pkgname%-bin}.sh")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${url}/releases/download/v0.9.6-pre.3%2B1/${_pkgname}-${_upver}-linux-arm64.deb")
-source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v0.9.6-pre.3%2B1/${_pkgname}-${_upver}-linux-amd64.deb")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.deb")
+source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.deb")
 sha256sums=('a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe')
-sha256sums_aarch64=('53b5714b50c688c47c38931155673bb6b49999a8290daddec72b7e37e0cd3e37')
-sha256sums_x86_64=('6b658e7f7b2b5d9ad741d1a95da94a9be47b5c5d7b9929053394670ba32d9b46')
+sha256sums_aarch64=('98b9624f5bcc9fd9fd41029aabc7deb620ad332d5c4f1a517f26870e3ca91aa3')
+sha256sums_x86_64=('e5ebe87a9132f01922796ca0c36bebc8f57a669e66c853ec2e5e50afaceed239')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do

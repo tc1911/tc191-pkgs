@@ -1,6 +1,6 @@
 pkgbase = flclash-bin
 	pkgdesc = A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free.
-	pkgver = 0.9.6pre.3.1
+	pkgver = 0.9.6
 	pkgrel = 1
 	url = https://github.com/concord-net/FlClash
 	arch = aarch64
@@ -12,14 +12,14 @@ pkgbase = flclash-bin
 	depends = libkeybinder3
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = flclash=0.9.6pre.3.1
+	provides = flclash=0.9.6
 	conflicts = flclash
 	options = !strip
 	source = flclash.sh
 	sha256sums = a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe
-	source_aarch64 = flclash-bin-0.9.6pre.3.1-aarch64.deb::https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.3%2B1/FlClash-0.9.6-pre.3.1-linux-arm64.deb
-	sha256sums_aarch64 = 53b5714b50c688c47c38931155673bb6b49999a8290daddec72b7e37e0cd3e37
-	source_x86_64 = flclash-bin-0.9.6pre.3.1-x86_64.deb::https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.3%2B1/FlClash-0.9.6-pre.3.1-linux-amd64.deb
-	sha256sums_x86_64 = 6b658e7f7b2b5d9ad741d1a95da94a9be47b5c5d7b9929053394670ba32d9b46
+	source_aarch64 = flclash-bin-0.9.6-aarch64.deb::https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-arm64.deb
+	sha256sums_aarch64 = 98b9624f5bcc9fd9fd41029aabc7deb620ad332d5c4f1a517f26870e3ca91aa3
+	source_x86_64 = flclash-bin-0.9.6-x86_64.deb::https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.deb
+	sha256sums_x86_64 = e5ebe87a9132f01922796ca0c36bebc8f57a669e66c853ec2e5e50afaceed239
 
 pkgname = flclash-bin
